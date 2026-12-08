@@ -149,6 +149,10 @@ jobs:
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
+      # actions/deploy-pages looks the artifact up right after the upload; on 2 of 12 scheduled runs (3 and 8 December 2026) it found
+      # none ('No artifacts named github-pages'), and a rerun of only the failed job then found two. One run later all was well.
+      - name: Give GitHub a moment to list the uploaded site
+        run: sleep 20
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
